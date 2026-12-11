@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Спорт Мордовии">
-  <title>Спорт Мордовии — демонстрация v12.1.3</title>
+  <title>Спорт Мордовии — демонстрация v12.1.4</title>
   <style>
     :root {
       color-scheme: light;
@@ -163,7 +163,7 @@
       <header class="topbar">
         <button class="plain-icon" id="back-to-list" aria-label="К списку чатов"><svg><use href="#arrow-left"/></svg></button>
         <span class="avatar">🏆</span>
-        <span class="head-info"><strong>Спорт Мордовии</strong><span>Демоверсия v12.1.3 · не официальный сервис</span></span>
+        <span class="head-info"><strong>Спорт Мордовии</strong><span>Демоверсия v12.1.4 · не официальный сервис</span></span>
         <button class="plain-icon" id="more-button" aria-label="Ещё"><svg><use href="#ellipsis"/></svg></button>
       </header>
       <div class="demo-notice">Учебный макет · сведения и документы не утверждены<br>MAX · имитация</div>
@@ -406,10 +406,10 @@
       function field(parent,label,tag,value,options){const l=node('label',label);const e=node(tag);if(tag==='select'){options.forEach(([v,t])=>{const o=node('option',t);o.value=v;e.append(o);});}e.value=value;l.append(e);parent.append(l);return e;}
       function card(parent,title){const c=node('section',undefined,'da-card');c.append(node('h2',title));parent.append(c);return c;}
       function rowAdmin(parent,...children){const r=node('div',undefined,'da-row');r.append(...children);parent.append(r);return r;}
-      function adminBase(title,sub){const root=$('demo-admin');root.replaceChildren();const wrap=node('div',undefined,'da-wrap');root.append(wrap);const head=node('header',undefined,'da-head');const info=node('div');info.append(node('div','Спорт Мордовии · v12.1.3','da-muted'),node('h1',title),node('div',sub,'da-muted'));head.append(info,btn('Вернуться к боту',closeAdmin));if(adminRole)head.append(btn('Выйти',()=>{auditAdd('Выход');adminRole=null;loginDemo();}));wrap.append(head,node('div','ДЕМОНСТРАЦИЯ: все действия выполняются только в памяти браузера. Не вводите реальные пароли, коды или персональные данные. После перезагрузки изменения исчезнут.','da-banner'));return wrap;}
+      function adminBase(title,sub){const root=$('demo-admin');root.replaceChildren();const wrap=node('div',undefined,'da-wrap');root.append(wrap);const head=node('header',undefined,'da-head');const info=node('div');info.append(node('div','Спорт Мордовии · v12.1.4','da-muted'),node('h1',title),node('div',sub,'da-muted'));head.append(info,btn('Вернуться к боту',closeAdmin));if(adminRole)head.append(btn('Выйти',()=>{auditAdd('Выход');adminRole=null;loginDemo();}));wrap.append(head,node('div','ДЕМОНСТРАЦИЯ: все действия выполняются только в памяти браузера. Не вводите реальные пароли, коды или персональные данные. После перезагрузки изменения исчезнут.','da-banner'));return wrap;}
       function openAdmin(){$('demo-admin').classList.remove('hidden');if(adminRole==='content'&&editorEnabled&&editorSession)contentAdmin();else if(adminRole==='tech')techAdmin();else loginDemo();}
       function closeAdmin(){$('demo-admin').classList.add('hidden');const sc=history.at(-1);if(sc){if(!accepted&&!privacyIds.has(sc.pageId))sc.pageId='__start';render(sc);}}
-      function loginDemo(){adminRole=null;const wrap=adminBase('Защищённый вход','Имитация авторизации v12.1.3');const c=card(wrap,'Выберите роль');c.classList.add('da-center');c.append(node('p','В рабочей версии: индивидуальный логин, пароль от 16 символов и код TOTP. В демо реальные учётные данные не запрашиваются.','da-muted'));
+      function loginDemo(){adminRole=null;const wrap=adminBase('Защищённый вход','Имитация авторизации v12.1.4');const c=card(wrap,'Выберите роль');c.classList.add('da-center');c.append(node('p','В рабочей версии: индивидуальный логин, пароль от 16 символов и код TOTP. В демо реальные учётные данные не запрашиваются.','da-muted'));
         const role=field(c,'Демонстрационная учётная запись','select','content',[['content','editor · Контент-администратор'],['tech','tech · Технический администратор']]);
         c.append(btn('Продолжить к 2FA',()=>{if(role.value==='content'&&!editorEnabled){c.append(node('p','Учётная запись заблокирована (демо).','da-muted'));return;}const selected=role.value;c.replaceChildren(node('h2','Двухфакторная авторизация'),node('p','В рабочей версии вводится шестизначный код из приложения-аутентификатора. Здесь проверка только имитируется.','da-muted'));c.append(btn('Имитировать успешную проверку кода',()=>{adminRole=selected;if(selected==='content')editorSession=true;auditAdd('Вход с 2FA (демо)');selected==='tech'?techAdmin():contentAdmin();},true),btn('Назад',loginDemo));},true));
       }
@@ -426,7 +426,7 @@
           const caption=field(c,'Подпись к PDF','textarea',demoConsent.caption);caption.maxLength=790;
           const full=field(c,'Полный текст согласия (только демонстрационный)','textarea',demoConsent.full);full.maxLength=3900;
           const pdf=field(c,'Название демонстрационного PDF','input',demoConsent.pdfName);pdf.maxLength=120;
-          c.append(node('p','В демо загрузка файлов отключена. Скачивается только встроенный тестовый PDF. В рабочей v12.1.3 можно загрузить утверждённый PDF до 2 МБ. При переходе с PDF-экрана бот удаляет связанное сообщение, если MAX разрешает.','da-muted'));
+          c.append(node('p','В демо загрузка файлов отключена. Скачивается только встроенный тестовый PDF. В рабочей v12.1.4 можно загрузить утверждённый PDF до 2 МБ. При переходе с PDF-экрана бот удаляет связанное сообщение, если MAX разрешает.','da-muted'));
           const scene=field(preview,'Экран','select','start',[['start','Первый запуск'],['pdf','PDF'],['privacy','Персональные данные'],['doc','Просмотр согласия'],['revoke','Подтверждение отзыва'],['revoked','После отзыва'],['declined','После отказа'],['accepted','После согласия (главное меню)']]);
           function draft(){return {format:format.value,title:title.value,caption:caption.value,full:full.value,pdfName:pdf.value};}
           function refresh(){caption.parentElement.hidden=format.value==='text';pdf.parentElement.hidden=format.value==='text';full.parentElement.hidden=format.value==='pdf';const old={...demoConsent};Object.assign(demoConsent,draft());const ids={start:'__start',pdf:'__startpdf',privacy:'__privacy',doc:'__doc',revoke:'__revoke',revoked:'__revoked',declined:'__declined',accepted:'home'};showPreview(pageData(ids[scene.value]));Object.assign(demoConsent,old);}
@@ -448,9 +448,9 @@
       function techAdmin(){
         if(adminRole!=='tech'){loginDemo();return;}
         const wrap=adminBase('Центр безопасности','tech · Технический администратор');
-        const ops=card(wrap,'Состояние системы · v12.1.3');ops.append(node('p','Пример показателей. Публичный макет не подключён к серверу и не получает реальные метрики.','da-muted'));
+        const ops=card(wrap,'Состояние системы · v12.1.4');ops.append(node('p','Пример показателей. Публичный макет не подключён к серверу и не получает реальные метрики.','da-muted'));
         rowAdmin(ops,node('strong','Отчёт бота: свежий'),node('span','Возраст: 12 сек. · очередь: 0 · ошибки: 0 · очистка ПДн: 0 (пример)','da-muted'));
-        rowAdmin(ops,node('strong','Версия бота: 12.1.3'),node('span','SQLite 3.38.4 · режим DELETE · проверка: ok · рекомендуется обновление (пример)','da-muted'));
+        rowAdmin(ops,node('strong','Версия бота: 12.1.4'),node('span','SQLite 3.38.4 · режим DELETE · проверка: ok · рекомендуется обновление (пример)','da-muted'));
         rowAdmin(ops,node('strong','MAX API за запуск'),node('span','Запросов: 24 · ошибок: 0 · переходов на PUT: 0 (пример)','da-muted'));
         rowAdmin(ops,node('strong','PDF за запуск'),node('span','Загрузок: 1 · из кеша: 3 · без кеша: 1 · отказов кеша: 0 (пример)','da-muted'));
         ops.append(node('p','В рабочем боте кеш токена PDF действует до 30 минут; после отказа MAX выполняется новая загрузка. В демо нет загрузки в MAX и реального кеша.','da-muted'));
@@ -458,6 +458,16 @@
         rowAdmin(ops,node('strong','Резервирование: последняя операция успешна'),node('span','Возраст: 180 мин. (пример)','da-muted'));
         ops.append(node('p','Рабочая версия: локальный отчёт, предупреждения о диске и резервировании; подготовлены systemd и SSH-туннели. Серверное подключение в демо не выполняется.','da-muted'));
         rowAdmin(ops,node('strong','Платформы'),node('span','MAX — тестовый Long Polling в приложении; публичный макет без подключения','da-muted'));
+        const perf=card(wrap,'Производительность MAX API');
+        perf.append(node('p','Условные показатели. В рабочем боте отчёт обновляется каждые 20 секунд в открытой вкладке, без запросов к MAX и продления сеанса.','da-muted'));
+        rowAdmin(perf,node('strong','MAX API за запуск (без Long Polling)'),node('span','Запросов: 18 · ошибок: 0 · дольше 2 с: 1 · среднее: 0,521 с · максимум: 7,375 с (пример)','da-muted'));
+        rowAdmin(perf,node('strong','Последний медленный запрос'),node('span','POST /answers · 7,375 с · HTTP 200 · ответ получен (пример)','da-muted'));
+        perf.append(node('p','Систематические задержки: не менее 3 запросов дольше 2 с за 5 минут. Один медленный успешный запрос не считается ошибкой.','da-muted'));
+        for(const [m,v] of [['POST /answers','8 запросов · 1 медленный · среднее 1,000 с · максимум 7,375 с'],['POST /messages','4 запроса · 0 медленных · среднее 0,140 с'],['DELETE /messages','4 запроса · 0 медленных · среднее 0,110 с'],['POST /uploads','1 запрос · 0 медленных · 0,109 с'],['POST upload','1 запрос · 0 медленных · 0,266 с']])rowAdmin(perf,node('strong',m),node('span',v+' (пример)','da-muted'));
+        rowAdmin(perf,node('strong','Long Polling — отдельно'),node('span','6 запросов · 0 ошибок · среднее ожидание 18,000 с (пример)','da-muted'));
+        rowAdmin(perf,node('strong','Обработка событий (среднее за попытку)'),node('span','Всего 1,500 с · HTTP 0,700 с · ограничитель 0,500 с · остальное 0,300 с (пример)','da-muted'));
+        rowAdmin(perf,node('strong','История за 30 календарных дней (МСК)'),node('span','Дневные агрегаты HTTP и событий сохраняются после перезапуска рабочего бота. В демо история не собирается.','da-muted'));
+        rowAdmin(perf,node('strong','Пример дня'),node('span','18 HTTP · 0 ошибок · 1 медленный · среднее 0,521 с · максимум 7,375 с','da-muted'));
         const control=card(wrap,'Управление системой · демо');
         control.append(node('p','Кнопки имитируют запрос и результат. Никаких реальных процессов или подключений нет.','da-muted'));
         rowAdmin(control,node('strong','Чат-бот'),btn('Перезапустить бота',()=>{if(!confirm('Имитировать перезапуск бота?'))return;auditAdd('Запрошен перезапуск бота (демо)');auditAdd('Запущен новый процесс бота (демо)');techAdmin();}));
@@ -482,7 +492,7 @@
         for(const [label,input] of [['Поиск',q],['Сотрудник',actor],['С даты (МСК)',from],['По дату (МСК)',to]]){const col=node('label',label);col.append(input);filters.append(col);input.oninput=()=>{page=1;render();};}
         function csv(){const safe=v=>{let s=String(v??'');if(/^[\\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};const lines=[['Дата МСК','Логин','ФИО','Роль','Событие','До','После'],...matching().map(r=>[dateLabel(r.at),r.actor,r.name,r.role,r.event,JSON.stringify(r.before),JSON.stringify(r.after)])];const blob=new Blob(['\ufeff'+lines.map(l=>l.map(safe).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='demo-journal.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
         log.append(tabs,filters,count,results);rowAdmin(log,btn('← Назад',()=>{page=Math.max(1,page-1);render();}),btn('Далее →',()=>{page++;render();}),btn('Скачать CSV',csv));render();
-        const sec=card(wrap,'Параметры рабочей версии v12.1.3');sec.append(node('p','scrypt · TOTP · разграничение ролей · ограничение попыток входа · CSRF · локальный доступ 127.0.0.1. Эти меры реализуются на сервере рабочего бота, а не в публичной демоверсии.','da-muted'));
+        const sec=card(wrap,'Параметры рабочей версии v12.1.4');sec.append(node('p','scrypt · TOTP · разграничение ролей · ограничение попыток входа · CSRF · локальный доступ 127.0.0.1. Эти меры реализуются на сервере рабочего бота, а не в публичной демоверсии.','da-muted'));
       }
       botMessage('__start');
     })();
