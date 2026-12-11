@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Спорт Мордовии">
-  <title>Спорт Мордовии — демонстрация v9</title>
+  <title>Спорт Мордовии — демонстрация v10</title>
   <style>
     :root {
       color-scheme: light;
@@ -144,7 +144,7 @@
     .da-scroll{overflow:auto}.da-center{max-width:490px;margin:5vh auto}.da-banner{border-left:3px solid #1789cf;padding:8px 12px;background:var(--panel);font-size:13px;line-height:1.5}
     .da-edit-row{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin:6px 0}.da-edit-row input{min-width:0}
     @media(max-width:720px){.da-grid{grid-template-columns:1fr}.da-edit-row{grid-template-columns:1fr 1fr auto}.da-head h1{font-size:21px}}
-  </style>
+  .da-journal-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.da-journal-pair>div{background:var(--panel,#f1f5f9);padding:10px;border-radius:8px;min-width:0}.da-journal-pair pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;font-size:12px}.da-card details summary{cursor:pointer}.da-card label{min-width:130px;flex:1}.da-card label input{width:100%}@media(max-width:640px){.da-journal-pair{grid-template-columns:1fr}} </style>
 </head>
 <body>
   <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -163,7 +163,7 @@
       <header class="topbar">
         <button class="plain-icon" id="back-to-list" aria-label="К списку чатов"><svg><use href="#arrow-left"/></svg></button>
         <span class="avatar">🏆</span>
-        <span class="head-info"><strong>Спорт Мордовии</strong><span>Демоверсия v9 · не официальный сервис</span></span>
+        <span class="head-info"><strong>Спорт Мордовии</strong><span>Демоверсия v10 · не официальный сервис</span></span>
         <button class="plain-icon" id="more-button" aria-label="Ещё"><svg><use href="#ellipsis"/></svg></button>
       </header>
       <div class="demo-notice">Учебный макет · сведения и документы не утверждены</div>
@@ -190,9 +190,12 @@
       const originalPages=JSON.parse(JSON.stringify(pages));
       const demoConsent={format:'pdf',title:'Согласие на обработку персональных данных',caption:'Ознакомьтесь с демонстрационным PDF. Это не утверждённое согласие.',full:'ДЕМОНСТРАЦИОННЫЙ ТЕКСТ.\n\nЗдесь будет утверждённое Министерством согласие: оператор, цели, перечень данных, действия с данными, сроки и порядок отзыва.\n\nНажатие кнопки в этом макете не является юридическим согласием.',revision:1,pdfName:'demo-consent.pdf'};
       let accepted=false, adminRole=null, menuBackup=null, editorEnabled=true, editorSession=true;
-      const audit=[];
+      const audit=[],demoContentLog=[]; let journalKind='content'; const demoNames={tech:'Тестовый техадминистратор',content:'Тестовый редактор'};
       const privacyIds=new Set(['__start','__startpdf','__privacy','__doc','__docpdf','__revoke','__revoked','__declined']);
-      const auditAdd=(event)=>{audit.unshift([clock(),adminRole||'демо',event]);if(audit.length>100)audit.pop();};
+      const cleanJournal=()=>{for(const rows of [audit,demoContentLog])while(rows.length&&rows[rows.length-1].at<=Date.now()-30*86400000)rows.pop();};
+      const auditAdd=(event,before=null,after=null)=>{const entry={at:Date.now(),role:adminRole||'демо',actor:adminRole==='content'?'editor':adminRole||'демо',name:demoNames[adminRole]||'',event,before,after};(before!==null||after!==null?demoContentLog:audit).unshift(entry);cleanJournal();};
+      const copyDemo=x=>JSON.parse(JSON.stringify(x));
+      function menuHistory(event,before,after){const left={},right={};for(const k of new Set([...Object.keys(before),...Object.keys(after)])){if(JSON.stringify(before[k])!==JSON.stringify(after[k])){left[k]=before[k]||null;right[k]=after[k]||null;}}auditAdd(event,left,right);}
       function docPage(pdf,first){
         const c=demoConsent;
         const buttons=[];
@@ -392,10 +395,10 @@
       function field(parent,label,tag,value,options){const l=node('label',label);const e=node(tag);if(tag==='select'){options.forEach(([v,t])=>{const o=node('option',t);o.value=v;e.append(o);});}e.value=value;l.append(e);parent.append(l);return e;}
       function card(parent,title){const c=node('section',undefined,'da-card');c.append(node('h2',title));parent.append(c);return c;}
       function rowAdmin(parent,...children){const r=node('div',undefined,'da-row');r.append(...children);parent.append(r);return r;}
-      function adminBase(title,sub){const root=$('demo-admin');root.replaceChildren();const wrap=node('div',undefined,'da-wrap');root.append(wrap);const head=node('header',undefined,'da-head');const info=node('div');info.append(node('div','Спорт Мордовии · v9','da-muted'),node('h1',title),node('div',sub,'da-muted'));head.append(info,btn('Вернуться к боту',closeAdmin));if(adminRole)head.append(btn('Выйти',()=>{auditAdd('Выход');adminRole=null;loginDemo();}));wrap.append(head,node('div','ДЕМОНСТРАЦИЯ: все действия выполняются только в памяти браузера. Не вводите реальные пароли, коды или персональные данные. После перезагрузки изменения исчезнут.','da-banner'));return wrap;}
+      function adminBase(title,sub){const root=$('demo-admin');root.replaceChildren();const wrap=node('div',undefined,'da-wrap');root.append(wrap);const head=node('header',undefined,'da-head');const info=node('div');info.append(node('div','Спорт Мордовии · v10','da-muted'),node('h1',title),node('div',sub,'da-muted'));head.append(info,btn('Вернуться к боту',closeAdmin));if(adminRole)head.append(btn('Выйти',()=>{auditAdd('Выход');adminRole=null;loginDemo();}));wrap.append(head,node('div','ДЕМОНСТРАЦИЯ: все действия выполняются только в памяти браузера. Не вводите реальные пароли, коды или персональные данные. После перезагрузки изменения исчезнут.','da-banner'));return wrap;}
       function openAdmin(){$('demo-admin').classList.remove('hidden');if(adminRole==='content'&&editorEnabled&&editorSession)contentAdmin();else if(adminRole==='tech')techAdmin();else loginDemo();}
       function closeAdmin(){$('demo-admin').classList.add('hidden');const sc=history.at(-1);if(sc){if(!accepted&&!privacyIds.has(sc.pageId))sc.pageId='__start';render(sc);}}
-      function loginDemo(){adminRole=null;const wrap=adminBase('Защищённый вход','Имитация авторизации v9');const c=card(wrap,'Выберите роль');c.classList.add('da-center');c.append(node('p','В рабочей версии: индивидуальный логин, пароль от 16 символов и код TOTP. В демо реальные учётные данные не запрашиваются.','da-muted'));
+      function loginDemo(){adminRole=null;const wrap=adminBase('Защищённый вход','Имитация авторизации v10');const c=card(wrap,'Выберите роль');c.classList.add('da-center');c.append(node('p','В рабочей версии: индивидуальный логин, пароль от 16 символов и код TOTP. В демо реальные учётные данные не запрашиваются.','da-muted'));
         const role=field(c,'Демонстрационная учётная запись','select','content',[['content','editor · Контент-администратор'],['tech','tech · Технический администратор']]);
         c.append(btn('Продолжить к 2FA',()=>{if(role.value==='content'&&!editorEnabled){c.append(node('p','Учётная запись заблокирована (демо).','da-muted'));return;}const selected=role.value;c.replaceChildren(node('h2','Двухфакторная авторизация'),node('p','В рабочей версии вводится шестизначный код из приложения-аутентификатора. Здесь проверка только имитируется.','da-muted'));c.append(btn('Имитировать успешную проверку кода',()=>{adminRole=selected;if(selected==='content')editorSession=true;auditAdd('Вход с 2FA (демо)');selected==='tech'?techAdmin():contentAdmin();},true),btn('Назад',loginDemo));},true));
       }
@@ -412,12 +415,12 @@
           const caption=field(c,'Подпись к PDF','textarea',demoConsent.caption);caption.maxLength=790;
           const full=field(c,'Полный текст согласия (только демонстрационный)','textarea',demoConsent.full);full.maxLength=3900;
           const pdf=field(c,'Название демонстрационного PDF','input',demoConsent.pdfName);pdf.maxLength=120;
-          c.append(node('p','В демо загрузка файлов отключена. Скачивается только встроенный тестовый PDF. В рабочей v9 можно загрузить утверждённый PDF до 2 МБ.','da-muted'));
+          c.append(node('p','В демо загрузка файлов отключена. Скачивается только встроенный тестовый PDF. В рабочей v10 можно загрузить утверждённый PDF до 2 МБ.','da-muted'));
           const scene=field(preview,'Экран','select','start',[['start','Первый запуск'],['pdf','PDF'],['privacy','Персональные данные'],['doc','Просмотр согласия'],['revoke','Подтверждение отзыва'],['revoked','После отзыва'],['declined','После отказа']]);
           function draft(){return {format:format.value,title:title.value,caption:caption.value,full:full.value,pdfName:pdf.value};}
           function refresh(){caption.parentElement.hidden=format.value==='text';pdf.parentElement.hidden=format.value==='text';full.parentElement.hidden=format.value==='pdf';const old={...demoConsent};Object.assign(demoConsent,draft());const ids={start:'__start',pdf:'__startpdf',privacy:'__privacy',doc:'__doc',revoke:'__revoke',revoked:'__revoked',declined:'__declined'};showPreview(pageData(ids[scene.value]));Object.assign(demoConsent,old);}
           [format,title,caption,full,pdf,scene].forEach(e=>e.addEventListener('input',refresh));refresh();
-          c.append(btn('Сохранить демонстрационную редакцию',()=>{const d=draft();if(!d.title.trim()||(d.format!=='pdf'&&!d.full.trim())||(d.format!=='text'&&!d.caption.trim())){alert('Заполните обязательные поля');return;}if(Object.keys(d).some(k=>d[k]!==demoConsent[k])){Object.assign(demoConsent,d);demoConsent.revision++;accepted=false;botMessage('__start');auditAdd('Изменение согласия · редакция '+demoConsent.revision);}contentAdmin('consent');},true));
+          c.append(btn('Сохранить демонстрационную редакцию',()=>{const d=draft();if(!d.title.trim()||(d.format!=='pdf'&&!d.full.trim())||(d.format!=='text'&&!d.caption.trim())){alert('Заполните обязательные поля');return;}if(Object.keys(d).some(k=>d[k]!==demoConsent[k])){const before=copyDemo(demoConsent);Object.assign(demoConsent,d);demoConsent.revision++;accepted=false;botMessage('__start');auditAdd('Изменение согласия · редакция '+demoConsent.revision,before,copyDemo(demoConsent));}contentAdmin('consent');},true));
           c.append(node('p','Редакция '+demoConsent.revision+' · изменение условий сбрасывает согласие в демонстрации. Системная кнопка «Персональные данные» добавляется автоматически.','da-muted'));
         }else{
           const c=card(left,'Дерево меню · '+Object.keys(pages).length+' разделов');const page=field(c,'Раздел','select',selected,Object.entries(pages).map(([id,p])=>[id,p.title+' · '+id]));page.onchange=()=>contentAdmin('menu',page.value);
@@ -427,23 +430,34 @@
           function drawButtons(){list.replaceChildren();buttons.forEach((b,i)=>{const r=node('div',undefined,'da-edit-row');const name=node('input');name.value=b[0];name.maxLength=100;name.setAttribute('aria-label','Название кнопки '+(i+1));const target=node('input');target.value=b[1];target.setAttribute('aria-label','Раздел или ссылка '+(i+1));name.oninput=()=>{b[0]=name.value;refresh();};target.oninput=()=>{b[1]=target.value;refresh();};r.append(name,target,btn('×',()=>{buttons.splice(i,1);drawButtons();refresh();}));list.append(r);});}
           title.oninput=body.oninput=refresh;drawButtons();refresh();
           c.append(node('p','Цель кнопки: идентификатор раздела из списка или url:https://…','da-muted'));
-          rowAdmin(c,btn('Добавить кнопку',()=>{buttons.push(['Новая кнопка','home']);drawButtons();refresh();}),btn('Создать подраздел',()=>{const id='demo_'+Date.now();menuBackup=JSON.parse(JSON.stringify(pages));pages[id]={title:'Новый раздел',body:'Демонстрационный текст',buttons:[]};pages[selected].buttons.push(['Новый раздел',id]);auditAdd('Создание подраздела');contentAdmin('menu',id);}));
-          c.append(btn('Сохранить изменения',()=>{if(!title.value.trim()||buttons.some(b=>!b[0].trim()||(!Object.hasOwn(pages,b[1])&&!/^url:https:\/\/[^\s]+$/i.test(b[1])))){alert('Проверьте заголовок и цели кнопок');return;}menuBackup=JSON.parse(JSON.stringify(pages));pages[selected]={title:title.value,body:body.value,buttons:buttons.map(b=>[...b])};auditAdd('Сохранение меню: '+selected);contentAdmin('menu',selected);},true));
+          rowAdmin(c,btn('Добавить кнопку',()=>{buttons.push(['Новая кнопка','home']);drawButtons();refresh();}),btn('Создать подраздел',()=>{const id='demo_'+Date.now();menuBackup=JSON.parse(JSON.stringify(pages));pages[id]={title:'Новый раздел',body:'Демонстрационный текст',buttons:[]};pages[selected].buttons.push(['Новый раздел',id]);menuHistory('Создание подраздела: '+id,menuBackup,pages);contentAdmin('menu',id);}));
+          c.append(btn('Сохранить изменения',()=>{if(!title.value.trim()||buttons.some(b=>!b[0].trim()||(!Object.hasOwn(pages,b[1])&&!/^url:https:\/\/[^\s]+$/i.test(b[1])))){alert('Проверьте заголовок и цели кнопок');return;}menuBackup=JSON.parse(JSON.stringify(pages));pages[selected]={title:title.value,body:body.value,buttons:buttons.map(b=>[...b])};menuHistory('Сохранение меню: '+selected,menuBackup,pages);contentAdmin('menu',selected);},true));
         }
       }
       function techAdmin(){
         if(adminRole!=='tech'){loginDemo();return;}
         const wrap=adminBase('Центр безопасности','tech · Технический администратор');
         const c=card(wrap,'Учётные записи');c.append(node('p','Создание и сброс пароля / 2FA выполняются только в локальной консоли сервера. Здесь имитируется блокировка существующей записи.','da-muted'));
-        rowAdmin(c,node('strong','tech · технический · активна'),node('span','2FA обязательна','da-muted'));
-        rowAdmin(c,node('strong','editor · контент · '+(editorEnabled?'активна':'заблокирована')),btn(editorEnabled?'Заблокировать':'Включить',()=>{editorEnabled=!editorEnabled;if(!editorEnabled)editorSession=false;auditAdd(editorEnabled?'Включение editor':'Блокировка editor');techAdmin();}));
+        rowAdmin(c,node('strong',demoNames.tech+' · tech · активна'),node('span','2FA обязательна','da-muted'));
+        rowAdmin(c,node('strong',demoNames.content+' · editor · '+(editorEnabled?'активна':'заблокирована')),btn(editorEnabled?'Заблокировать':'Включить',()=>{editorEnabled=!editorEnabled;if(!editorEnabled)editorSession=false;auditAdd(editorEnabled?'Включение editor':'Блокировка editor');techAdmin();}));
         const sessions=card(wrap,'Активные сеансы');sessions.append(node('p','15 минут бездействия · максимум 8 часов. Время в демо не отсчитывается.','da-muted'));rowAdmin(sessions,node('span','tech · текущий сеанс'));
         if(editorSession)rowAdmin(sessions,node('span','editor · демонстрационный сеанс'),btn('Завершить',()=>{editorSession=false;auditAdd('Завершение сеанса editor');techAdmin();}));
         sessions.append(btn('Завершить все сеансы',()=>{editorSession=false;auditAdd('Завершение всех сеансов');adminRole=null;loginDemo();}));
         const restore=card(wrap,'Восстановление меню');restore.append(node('p','Восстанавливается последняя сохранённая копия демонстрационного меню. Согласие не изменяется.','da-muted'));
-        const rb=btn('Восстановить меню',()=>{if(!menuBackup)return;const backup=menuBackup;menuBackup=JSON.parse(JSON.stringify(pages));Object.keys(pages).forEach(k=>delete pages[k]);Object.assign(pages,backup);auditAdd('Восстановление меню');botMessage('home');techAdmin();});rb.disabled=!menuBackup;restore.append(rb);
-        const log=card(wrap,'Журнал безопасности');log.append(node('p','Демонстрационные события текущего сеанса браузера. Реальные журналы и данные не загружены.','da-muted'));const table=node('table',undefined,'da-table');const tr=node('tr');['Время','Роль','Событие'].forEach(t=>tr.append(node('th',t)));table.append(tr);audit.forEach(a=>{const r=node('tr');a.forEach(t=>r.append(node('td',t)));table.append(r);});log.append(table);
-        const sec=card(wrap,'Параметры рабочей версии v9');sec.append(node('p','scrypt · TOTP · разграничение ролей · ограничение попыток входа · CSRF · локальный доступ 127.0.0.1. Эти меры реализуются на сервере рабочего бота, а не в публичной демоверсии.','da-muted'));
+        const rb=btn('Восстановить меню',()=>{if(!menuBackup)return;const backup=menuBackup;menuBackup=JSON.parse(JSON.stringify(pages));Object.keys(pages).forEach(k=>delete pages[k]);Object.assign(pages,backup);menuHistory('Восстановление меню',menuBackup,pages);botMessage('home');techAdmin();});rb.disabled=!menuBackup;restore.append(rb);
+        const log=card(wrap,'Журналы за 30 дней');log.append(node('p','Московское время · только демонстрационные события текущего сеанса. В рабочей версии хранение и очистка выполняются сервером.','da-muted'));
+        const tabs=node('div',undefined,'da-row'), filters=node('div',undefined,'da-row'), results=node('div'), count=node('p','','da-muted');
+        const q=node('input');q.placeholder='Поиск по тексту, ФИО, разделу';const actor=node('input');actor.placeholder='Логин сотрудника';const from=node('input');from.type='date';const to=node('input');to.type='date';let page=1;
+        const dateLabel=t=>new Date(t).toLocaleString('ru-RU',{timeZone:'Europe/Moscow'})+' МСК';
+        function matching(){cleanJournal();const a=from.value?Date.parse(from.value+'T00:00:00+03:00'):-Infinity,b=to.value?Date.parse(to.value+'T00:00:00+03:00')+86400000:Infinity;return (journalKind==='content'?demoContentLog:audit).filter(r=>r.at>=a&&r.at<b&&(!actor.value||r.actor===actor.value.trim())&&JSON.stringify(r).toLocaleLowerCase('ru').includes(q.value.toLocaleLowerCase('ru')));}
+        function render(){const rows=matching();const max=Math.max(1,Math.ceil(rows.length/20));page=Math.min(page,max);count.textContent='Найдено: '+rows.length+' · страница '+page+' / '+max;results.replaceChildren();if(!rows.length)results.append(node('p','Нет записей. Войдите редактором, измените раздел, затем вернитесь сюда.','da-muted'));
+          for(const r of rows.slice((page-1)*20,page*20)){const item=card(results,r.event);item.append(node('p',dateLabel(r.at)+' · '+r.name+' / '+r.actor+' · '+r.role,'da-muted'));if(r.before!==null||r.after!==null){const d=node('details');d.append(node('summary','Посмотреть изменения'));const pair=node('div',undefined,'da-journal-pair');for(const [label,value] of [['До изменения',r.before],['После изменения',r.after]]){const col=node('div');col.append(node('strong',label),node('pre',JSON.stringify(value,null,2)));pair.append(col);}d.append(pair);item.append(d);}}
+        }
+        const changeKind=k=>{journalKind=k;page=1;render();};tabs.append(btn('Изменения контента',()=>changeKind('content'),journalKind==='content'),btn('Безопасность',()=>changeKind('security'),journalKind==='security'));
+        for(const [label,input] of [['Поиск',q],['Сотрудник',actor],['С даты (МСК)',from],['По дату (МСК)',to]]){const col=node('label',label);col.append(input);filters.append(col);input.oninput=()=>{page=1;render();};}
+        function csv(){const safe=v=>{let s=String(v??'');if(/^[\\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};const lines=[['Дата МСК','Логин','ФИО','Роль','Событие','До','После'],...matching().map(r=>[dateLabel(r.at),r.actor,r.name,r.role,r.event,JSON.stringify(r.before),JSON.stringify(r.after)])];const blob=new Blob(['\ufeff'+lines.map(l=>l.map(safe).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='demo-journal.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+        log.append(tabs,filters,count,results);rowAdmin(log,btn('← Назад',()=>{page=Math.max(1,page-1);render();}),btn('Далее →',()=>{page++;render();}),btn('Скачать CSV',csv));render();
+        const sec=card(wrap,'Параметры рабочей версии v10');sec.append(node('p','scrypt · TOTP · разграничение ролей · ограничение попыток входа · CSRF · локальный доступ 127.0.0.1. Эти меры реализуются на сервере рабочего бота, а не в публичной демоверсии.','da-muted'));
       }
       botMessage('__start');
     })();
